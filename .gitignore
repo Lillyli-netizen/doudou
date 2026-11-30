@@ -1,0 +1,15 @@
+# Cocos Creator
+library/
+local/
+temp/
+profiles/
+build/
+settings/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+.DS_Store
