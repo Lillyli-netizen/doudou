@@ -1,0 +1,9 @@
+# Cocos Creator 生成的本地目录不入库
+library/
+temp/
+local/
+build/
+profiles/
+native/engines/
+extensions/**
+!extensions/.gitkeep
