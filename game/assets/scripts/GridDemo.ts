@@ -1,4 +1,4 @@
-import { _decorator, Component, Graphics, Color, UITransform, EventTouch, Node, Label, Layers } from 'cc';
+import { _decorator, Component, Graphics, Color, UITransform, EventTouch, Node, Label, Layers, view, Vec3 } from 'cc';
 const { ccclass } = _decorator;
 
 type Gem = 0 | 1 | 2;
@@ -46,7 +46,11 @@ export class GridDemo extends Component {
     }
 
     private onTouch(event: EventTouch) {
-        const p = this.node.getComponent(UITransform)!.convertToNodeSpaceAR(event.getUILocation());
+        // 触点换算：getUILocation 以可视区左下角为原点；棋盘节点位于画布中心，
+        // 因此减去可视区半宽/半高得到节点本地坐标（不能用 convertToNodeSpaceAR(Vec2)，z 缺失会产生 NaN）
+        const ui = event.getUILocation();
+        const visible = view.getVisibleSize();
+        const p = new Vec3(ui.x - visible.width / 2, ui.y - visible.height / 2, 0);
         if (p.y >= -510 && p.y <= -450) {
             this.board = [2, 2, 1, 1, 2, 2, 1, 1, 2, 2, 1, 1, 2, 2, 1, 1];
             this.tray.fill(0);
@@ -127,6 +131,11 @@ export class GridDemo extends Component {
     private redraw() {
         const g = this.graphics;
         g.clear();
+        // 背景奶油色（运行时相机 clearColor 在自定义渲染管线下未生效，改为直接画底色矩形）
+        const visible = view.getVisibleSize();
+        g.fillColor = new Color(251, 246, 242, 255);
+        g.rect(-visible.width / 2 - 2, -visible.height / 2 - 2, visible.width + 4, visible.height + 4);
+        g.fill();
         for (let i = 0; i < this.board.length; i++) {
             const x = -224 + (i % 4) * 112;
             const y = 336 - Math.floor(i / 4) * 112;
