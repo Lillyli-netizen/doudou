@@ -27,7 +27,7 @@ export class Bootstrap extends Component {
         const cam = camNode.addComponent(Camera);
         cam.projection = Camera.ProjectionType.ORTHO;
         cam.clearFlags = Camera.ClearFlag.SOLID;
-        cam.backgroundColor = new Color(38, 38, 44, 255);
+        cam.backgroundColor = new Color(251, 246, 242, 255);
         cam.priority = 1073741824;
         cam.visibility = Layers.Enum.UI_2D;
         cam.near = 1;
